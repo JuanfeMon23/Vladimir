@@ -61,6 +61,13 @@ class ErrorResponse(BaseModel):
     details: dict | list | str | None = None
 
 
+class HealthRead(BaseModel):
+    """Respuesta de `GET /api/v1/health`."""
+
+    status: str
+    database: str
+
+
 class RequestValidationErrorResponse(BaseModel):
     """422 por cuerpo/parametros invalidos: formato por defecto de FastAPI
     (`detail: [{loc, msg, type}]`). Distinto de `ErrorResponse`, que es el 422
@@ -77,6 +84,7 @@ _ERROR_DESCRIPTIONS: dict[int, str] = {
         "`inactive_reference`, `invalid_reference`...) o cuerpo/parametros "
         "invalidos (`RequestValidationErrorResponse`)."
     ),
+    503: "La base de datos no responde (`database_unavailable`).",
 }
 
 

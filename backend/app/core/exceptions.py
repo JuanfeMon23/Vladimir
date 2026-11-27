@@ -117,6 +117,13 @@ class CodeConflictError(DuplicateValueError):
         )
 
 
+class DatabaseUnavailableError(AppError):
+    """La base de datos no responde (la sonda `/health` lo traduce a 503)."""
+
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    code = "database_unavailable"
+
+
 class ValidationAppError(AppError):
     """Regla de negocio invalida (distinta de la validacion de schema)."""
 

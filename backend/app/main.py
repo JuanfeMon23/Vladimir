@@ -11,6 +11,7 @@ from app.core import runtime_settings
 from app.core.activity import activity_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
+from app.core.health import health_router
 from app.core.leo import auth
 from app.modules.catalogs import catalogs_router
 from app.modules.consent_documents import (
@@ -62,6 +63,7 @@ app.include_router(leo_router(auth))  # /auth/login /callback /me /activity /log
 # Usos de versiones por examenes activos (bloquea su retiro, ver core.versioning).
 register_version_usages()
 
+app.include_router(health_router, prefix="/api/v1")
 app.include_router(activity_router, prefix="/api/v1/activity")
 app.include_router(settings_router, prefix="/api/v1/settings")
 app.include_router(catalogs_router, prefix="/api/v1/catalogs")

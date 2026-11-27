@@ -26,6 +26,6 @@ WORKDIR /app
 ENV PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8     PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 USER app
 EXPOSE 8000
-# Sin /health en el API: /openapi.json es un GET barato y sin autenticacion.
-HEALTHCHECK --interval=15s --timeout=3s --start-period=15s --retries=5   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=2)"]
+# /api/v1/health: sin autenticacion; hace SELECT 1, asi `healthy` implica BD alcanzable.
+HEALTHCHECK --interval=15s --timeout=3s --start-period=15s --retries=5   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"]
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
